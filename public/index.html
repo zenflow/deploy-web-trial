@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sundial</title>
+<style>
+  * { box-sizing: border-box }
+  body {
+    margin: 0; min-height: 100svh; display: grid; place-items: center;
+    background: #f3eedf; color: #182f33; font: 1rem system-ui, sans-serif;
+  }
+  main { width: min(88%, 660px); padding-block: 6vh }
+  header, div, footer { display: flex; align-items: center; justify-content: space-between }
+  header { border-bottom: 2px solid; padding-bottom: 1rem }
+  h1 { margin: 0; font: bold clamp(2rem, 8vw, 3.6rem)/1 Georgia, serif; letter-spacing: -.05em }
+  small, footer, output { font: bold .85rem monospace; letter-spacing: .04em }
+  small { border: 1px solid; border-radius: 2rem; padding: .4rem .75rem }
+  svg { display: block; width: 100%; margin: 1.6rem 0; border-radius: 1rem }
+  label { font-weight: 600 }
+  output { font-size: 1.6rem }
+  input { display: block; width: 100%; height: 2.75rem; margin: 0; accent-color: #bb4622; cursor: pointer }
+  footer { font-size: .76rem; text-transform: uppercase }
+</style>
+<main>
+  <header><h1>Sundial</h1><small>Revision A</small></header>
+  <svg viewBox="0 0 600 370" aria-hidden="true">
+    <rect width="600" height="370" fill="#f8d798"/>
+    <path d="M78 278a222 222 0 0 1 444 0" fill="none" stroke="#8b6339" stroke-dasharray="4 7"/>
+    <g id="sun" transform="translate(143 121)" fill="#ea5524">
+      <circle r="50" opacity=".18"/><circle r="36"/>
+    </g>
+    <path d="M0 195Q95 176 198 245T419 236T600 211V370H0" fill="#ce7451"/>
+    <path d="M0 238Q118 194 234 255T451 250T600 246V370H0" fill="#934d42"/>
+    <path d="M0 278H600V370H0" fill="#346669"/>
+    <path d="M145 297h92m31 26h90m22-21h61m-237 44h40m188-8h45" stroke="#f3ce8f" stroke-width="3"/>
+    <path d="M0 249Q120 257 251 370H0M600 301Q476 305 363 370H600" fill="#182f33"/>
+  </svg>
+  <div><label for="hour">Time of day</label><output for="hour">09:00</output></div>
+  <input type="range" id="hour" min="360" max="1080" step="15" value="540">
+  <footer><span>Sunrise</span><span>Noon</span><span>Sunset</span></footer>
+</main>
+<script type="module">
+  import { dial } from './dial.mjs'
+  const slider = document.querySelector('#hour')
+  function draw() {
+    const { x, y, time } = dial(slider.valueAsNumber)
+    document.querySelector('#sun').setAttribute('transform', `translate(${x} ${y})`)
+    document.querySelector('output').value = time
+    slider.setAttribute('aria-valuetext', time)
+  }
+  slider.addEventListener('input', draw)
+  draw()
+</script>
+</html>
