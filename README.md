@@ -8,6 +8,9 @@ This is a GitHub and Cloudflare Workers rehearsal. All files are synthetic and s
 
 ## Deployment
 
-[Deploy Sundial](.github/workflows/deploy.yml) runs the dial tests and rehearses deployment until you set `SUNDIAL_WORKER_HOST`.
+[Deploy Sundial](.github/workflows/deploy.yml) runs the dial tests and defaults to a dry run. For an approved live trial, complete both steps.
 
-For an approved live trial, follow [Deploy Web’s setup, review and rollback guide](https://github.com/zenflow/deploy-web/blob/stable/skills/deploy-web/references/workers.md) for `deploy-web-trial`. Keep Workers Builds off. Set the [Actions variable](https://github.com/zenflow/deploy-web-trial/settings/variables/actions) last, using the full Worker hostname without `https://`. This enables public PR previews and production releases on every push to `main`. Keep it set until all previews are retired.
+1. Follow [Deploy Web’s setup guide](https://github.com/zenflow/deploy-web/blob/stable/skills/deploy-web/references/workers.md#connect-once) for `deploy-web-trial`, including the two [Actions secrets](https://github.com/zenflow/deploy-web-trial/settings/secrets/actions). Keep Workers Builds off.
+2. Add `SUNDIAL_WORKER_HOST` as a [repository variable](https://github.com/zenflow/deploy-web-trial/settings/variables/actions). Use `deploy-web-trial.<your-subdomain>.workers.dev` without a scheme or path.
+
+This enables public PR previews and production releases on every push to `main`. Keep the variable set until all previews are retired. See [review and rollback](https://github.com/zenflow/deploy-web/blob/stable/skills/deploy-web/references/workers.md#review-and-release).
