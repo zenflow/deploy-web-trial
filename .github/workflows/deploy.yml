@@ -10,7 +10,7 @@ permissions:
   pull-requests: read
 jobs:
   site:
-    uses: zenflow/deploy-web/.github/workflows/workers.yml@900853f692aed58280f454185f5d2b94af7ff180 # v0.2.0
+    uses: zenflow/deploy-web/.github/workflows/workers.yml@stable
     with:
       site: ${{ vars.SUNDIAL_WORKER_HOST || 'deploy-web-trial.example.workers.dev' }}
       dry-run: ${{ !vars.SUNDIAL_WORKER_HOST }}
