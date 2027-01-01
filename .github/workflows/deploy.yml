@@ -1,0 +1,37 @@
+name: Deploy Sundial
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, closed]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  site:
+    uses: zenflow/deploy-web/.github/workflows/workers.yml@stable
+    with:
+      site: ${{ vars.SUNDIAL_WORKER_HOST || 'deploy-web-trial.example.workers.dev' }}
+      dry-run: ${{ !vars.SUNDIAL_WORKER_HOST }}
+      build: node --test
+    secrets:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+  check-marker:
+    needs: site
+    if: needs.site.outputs.url
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check that the repository marker returns 404
+        env:
+          URL: ${{ needs.site.outputs.url }}
+          EXACT: ${{ needs.site.outputs.exact }}
+        run: |
+          for origin in "$URL" "$EXACT"; do
+            [[ -n "$origin" ]] || continue
+            status=$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' "$origin/notes.txt")
+            echo "$origin/notes.txt returned $status"
+            test "$status" = 404
+          done
